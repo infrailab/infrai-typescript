@@ -1,0 +1,97 @@
+{
+  "name": "@infrai/sdk",
+  "version": "1.0.0-rc.1",
+  "description": "Infrai TypeScript SDK — Phase 2 GA launch surface (14 business modules). Zero deps, fetch-based, ESM+CJS, Node 20+ / Bun / Deno / Edge.",
+  "keywords": [
+    "infrai",
+    "ai",
+    "sdk",
+    "infrastructure",
+    "llm",
+    "agent",
+    "fetch",
+    "edge",
+    "next",
+    "react",
+    "hooks",
+    "openai",
+    "anthropic"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "Chenhua Chen",
+    "email": "chenhua@changba.com"
+  },
+  "homepage": "https://infrailab.com",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/infrailab/infrai-typescript.git"
+  },
+  "bugs": {
+    "url": "https://github.com/infrailab/infrai-typescript/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react/index.d.ts",
+      "import": "./dist/react/index.js",
+      "require": "./dist/react/index.cjs"
+    },
+    "./nextjs": {
+      "types": "./dist/nextjs/index.d.ts",
+      "import": "./dist/nextjs/index.js",
+      "require": "./dist/nextjs/index.cjs"
+    }
+  },
+  "files": [
+    "dist/",
+    "README.md",
+    "LICENSE",
+    "INSTALL.md",
+    "MIGRATION_FROM_v0.1.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "build:check": "tsc --noEmit",
+    "test": "vitest run --reporter=verbose",
+    "test:watch": "vitest",
+    "clean": "rm -rf dist coverage",
+    "sync:discovery": "node scripts/sync-discovery-manifest.mjs",
+    "prepublishOnly": "npm run clean && npm run build && npm test"
+  },
+  "devDependencies": {
+    "@testing-library/react": "^14.2.1",
+    "@types/node": "^20.11.30",
+    "@types/react": "^18.2.66",
+    "happy-dom": "^14.3.7",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "tsup": "^8.0.2",
+    "typescript": "^5.4.3",
+    "vitest": "^1.4.0"
+  },
+  "peerDependencies": {
+    "react": ">=18.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    }
+  }
+}
